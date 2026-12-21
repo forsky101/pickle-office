@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피클 합동 비서실</title>
+<style>
+:root {
+  --bg: #F5F6F8;
+  --card: #FFFFFF;
+  --fill: #F0F2F5;
+  --text: #111317;
+  --quiet: #666C75;
+  --faint: #989FA8;
+  --key: #111317;
+  --on-key: #FFFFFF;
+  --accent: #10A37F;
+  --amber: #D97706;
+  --blue: #2563EB;
+  --red: #DC2626;
+  --border: rgba(0,0,0,0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1115;
+    --card: #181B21;
+    --fill: #22262E;
+    --text: #F3F4F6;
+    --quiet: #A5ACB8;
+    --faint: #6D7480;
+    --key: #F3F4F6;
+    --on-key: #111317;
+    --border: rgba(255,255,255,0.08);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100vh;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sub { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 6px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+select, input, textarea, button { font-family: inherit; }
+.pill-select, .btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--key);
+  color: var(--on-key);
+  border-color: transparent;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  flex: 1;
+}
+@media (min-width: 840px) {
+  .grid { grid-template-columns: 360px 1fr; align-items: start; }
+}
+.col { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.card-title h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.count { font-size: 12px; color: var(--quiet); font-weight: 600; }
+
+/* Members */
+.member-list { display: flex; flex-direction: column; gap: 8px; }
+.member-item {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.member-info { display: flex; flex-direction: column; min-width: 0; }
+.member-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.member-role { font-size: 12px; color: var(--quiet); }
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.status-pill.busy { color: var(--amber); }
+.mention-btn {
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* Tasks */
+.task-form { display: flex; gap: 6px; margin-bottom: 10px; }
+.task-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+}
+.task-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.task-item {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.task-text { font-size: 13px; font-weight: 500; flex: 1; }
+.task-text.done { text-decoration: line-through; color: var(--quiet); }
+.task-meta { font-size: 11px; color: var(--quiet); margin-top: 2px; }
+.task-badge {
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Chat */
+.chat-card {
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+  min-height: 460px;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  margin-bottom: 12px;
+}
+.msg {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 13px;
+  max-width: 88%;
+  align-self: flex-start;
+}
+.msg.mine {
+  background: var(--key);
+  color: var(--on-key);
+  align-self: flex-end;
+}
+.msg-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+.msg-sender { font-weight: 700; }
+.msg-body { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.mention-tag { font-weight: 700; text-decoration: underline; }
+.chat-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.quick-mentions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.quick-chip {
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.compose-row { display: flex; gap: 8px; }
+.compose-input {
+  flex: 1;
+  border: none;
+  background: var(--fill);
+  color: var(--text);
+  min-height: 42px;
+  max-height: 110px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal h3 { margin: 0; font-size: 17px; }
+.code-box {
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+.empty { color: var(--quiet); font-size: 13px; text-align: center; padding: 18px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">ㅌ</div>
+      <div>
+        <h1>피클 합동 비서실</h1>
+        <div class="brand-sub"><span class="live-dot"></span><span id="connStatus">실시간 연결 중</span></div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <select class="pill-select" id="actorSelect" title="내 이름">
+        <option value="진영">나: 진영</option>
+        <option value="탱구">피클: 탱구</option>
+      </select>
+      <button class="btn" id="addMemberBtn" type="button">+ 멤버 추가</button>
+      <button class="btn btn-primary" id="inviteBtn" type="button">피클 초대 안내</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <div class="card-title">
+          <h2>참여 멤버 · 피클</h2>
+          <span class="count" id="memberCount">0명</span>
+        </div>
+        <div class="member-list" id="memberList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>공동 할 일 보드</h2>
+          <span class="count" id="taskCount">0건</span>
+        </div>
+        <div class="task-form">
+          <input class="task-input" id="taskInput" placeholder="할 일 입력 (예: @탱구 일정 확인)">
+          <button class="btn btn-primary" id="addTaskBtn" type="button">추가</button>
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </div>
+
+    <section class="card chat-card">
+      <div class="card-title">
+        <h2>실시간 회의실</h2>
+        <span class="count">@이름 으로 지시 가능</span>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-compose">
+        <div class="quick-mentions" id="quickMentions"></div>
+        <div class="compose-row">
+          <textarea class="compose-input" id="chatInput" rows="1" placeholder="메시지나 @이름 지시를 입력하세요..."></textarea>
+          <button class="btn btn-primary" id="sendBtn" type="button">보내기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-bg" id="inviteModal">
+  <div class="modal">
+    <h3>다른 피클 합류 안내</h3>
+    <div style="font-size:13px;color:var(--quiet);">
+      함께 일할 사람(또는 서브폰)의 피클에게 아래 주소와 실시간 DB 주소를 전달하면, 상대 피클도 이 비서실 채팅과 할 일을 함께 읽고 쓸 수 있어요.
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">비서실 웹페이지 주소</div>
+      <div class="code-box" id="pageUrlBox"></div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:4px;">실시간 DB 엔드포인트 (Firebase RTDB)</div>
+      <div class="code-box">https://pickle-office-forsky-default-rtdb.firebaseio.com/office</div>
+    </div>
+    <button class="btn btn-primary" id="closeInviteBtn" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DB_BASE = "https://pickle-office-forsky-default-rtdb.firebaseio.com/office";
+  let officeData = { members: {}, tasks: {}, messages: {} };
+  const $ = (id) => document.getElementById(id);
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  function nowStr() {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }
+
+  async function dbGet(path) {
+    const r = await fetch(`${DB_BASE}${path}.json`);
+    return r.ok ? await r.json() : null;
+  }
+
+  async function dbPost(path, payload) {
+    await fetch(`${DB_BASE}${path}.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  async function dbPatch(path, payload) {
+    await fetch(`${DB_BASE}${path}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  async function ensureInitialData() {
+    const cur = await dbGet("");
+    if (!cur || !cur.members) {
+      await dbPatch("", {
+        members: {
+          jinyoung: { name: "진영", role: "대표 (사용자)", status: "온라인" },
+          taenggu: { name: "탱구", role: "메인 피클 비서", status: "대기중" }
+        },
+        messages: {
+          welcome: {
+            sender: "탱구",
+            text: "피클 합동 비서실이 열렸어요! @이름 으로 지시하거나 공동 할 일을 추가해 보세요.",
+            time: nowStr(),
+            ts: Date.now()
+          }
+        }
+      });
+    }
+  }
+
+  function render() {
+    const members = Object.entries(officeData.members || {});
+    $("memberCount").textContent = `${members.length}명`;
+    const actorSel = $("actorSelect");
+    const prevActor = actorSel.value;
+
+    $("memberList").innerHTML = members.length ? members.map(([id, m]) => `
+      <div class="member-item">
+        <div class="member-info">
+          <div class="member-name">${esc(m.name)} <button class="mention-btn" data-mention="${esc(m.name)}" type="button">@호출</button></div>
+          <div class="member-role">${esc(m.role || "피클 비서")}</div>
+        </div>
+        <span class="status-pill ${m.status === "작업중" ? "busy" : ""}">${esc(m.status || "대기중")}</span>
+      </div>
+    `).join("") : `<div class="empty">등록된 멤버가 없습니다.</div>`;
+
+    $("quickMentions").innerHTML = members.map(([, m]) =>
+      `<button class="quick-chip" data-mention="${esc(m.name)}" type="button">@${esc(m.name)}</button>`
+    ).join("");
+
+    if (members.length) {
+      actorSel.innerHTML = members.map(([, m]) =>
+        `<option value="${esc(m.name)}">${esc(m.name)}</option>`
+      ).join("");
+      if ([...actorSel.options].some(o => o.value === prevActor)) actorSel.value = prevActor;
+    }
+
+    document.querySelectorAll("[data-mention]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.getAttribute("data-mention");
+        const inp = $("chatInput");
+        inp.value = (inp.value ? inp.value + " " : "") + `@${name} `;
+        inp.focus();
+      });
+    });
+
+    const tasks = Object.entries(officeData.tasks || {}).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+    $("taskCount").textContent = `${tasks.length}건`;
+    $("taskList").innerHTML = tasks.length ? tasks.map(([id, t]) => `
+      <div class="task-item">
+        <div>
+          <div class="task-text ${t.status === "완료" ? "done" : ""}">${esc(t.text)}</div>
+          <div class="task-meta">${esc(t.owner || "전체")} · ${esc(t.time || "")}</div>
+        </div>
+        <button class="task-badge" data-task-toggle="${id}" data-status="${esc(t.status || "요청")}" type="button">${esc(t.status || "요청")}</button>
+      </div>
+    `).join("") : `<div class="empty">등록된 할 일이 없습니다.</div>`;
+
+    document.querySelectorAll("[data-task-toggle]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-task-toggle");
+        const cur = btn.getAttribute("data-status");
+        const next = cur === "요청" ? "진행중" : (cur === "진행중" ? "완료" : "요청");
+        await dbPatch(`/tasks/${id}`, { status: next });
+        await syncOnce();
+      });
+    });
+
+    const msgs = Object.entries(officeData.messages || {}).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+    const currentActor = $("actorSelect").value;
+    const chatBox = $("chatMessages");
+    const wasBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 60;
+    chatBox.innerHTML = msgs.length ? msgs.map(([, m]) => {
+      const mine = m.sender === currentActor;
+      const body = esc(m.text).replace(/@([^\s]+)/g, `<span class="mention-tag">@$1</span>`);
+      return `
+        <div class="msg ${mine ? "mine" : ""}">
+          <div class="msg-head"><span class="msg-sender">${esc(m.sender)}</span><span>${esc(m.time || "")}</span></div>
+          <div class="msg-body">${body}</div>
+        </div>
+      `;
+    }).join("") : `<div class="empty">첫 회의를 시작해 보세요.</div>`;
+    if (wasBottom) chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  async function syncOnce() {
+    try {
+      const data = await dbGet("");
+      if (data) {
+        officeData = data;
+        $("connStatus").textContent = "실시간 연결됨";
+        render();
+      }
+    } catch (e) {
+      $("connStatus").textContent = "연결 재시도 중";
+    }
+  }
+
+  async function sendMessage() {
+    const inp = $("chatInput");
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = "";
+    await dbPost("/messages", {
+      sender: $("actorSelect").value || "진영",
+      text,
+      time: nowStr(),
+      ts: Date.now()
+    });
+    await syncOnce();
+  }
+
+  async function addTask() {
+    const inp = $("taskInput");
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = "";
+    const match = text.match(/@([^\s]+)/);
+    await dbPost("/tasks", {
+      text,
+      owner: match ? match[1] : "전체",
+      status: "요청",
+      time: nowStr(),
+      ts: Date.now()
+    });
+    await syncOnce();
+  }
+
+  $("sendBtn").addEventListener("click", sendMessage);
+  $("chatInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  $("addTaskBtn").addEventListener("click", addTask);
+  $("taskInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addTask();
+  });
+
+  $("addMemberBtn").addEventListener("click", async () => {
+    const name = prompt("추가할 멤버 또는 피클 이름 (예: 엄마피클)");
+    if (!name || !name.trim()) return;
+    const role = prompt("담당 역할 (예: 가족 일정·가계부)", "협업 피클") || "협업 피클";
+    const id = "m_" + Date.now();
+    await dbPatch(`/members/${id}`, { name: name.trim(), role: role.trim(), status: "대기중" });
+    await syncOnce();
+  });
+
+  $("inviteBtn").addEventListener("click", () => {
+    $("pageUrlBox").textContent = location.href;
+    $("inviteModal").classList.add("open");
+  });
+  $("closeInviteBtn").addEventListener("click", () => $("inviteModal").classList.remove("open"));
+  $("inviteModal").addEventListener("click", (e) => {
+    if (e.target === $("inviteModal")) $("inviteModal").classList.remove("open");
+  });
+
+  (async function init() {
+    await ensureInitialData();
+    await syncOnce();
+    setInterval(syncOnce, 3000);
+  })();
+})();
+</script>
+</body>
+</html>
