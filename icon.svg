@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="피클 합동 비서실">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A202E"/>
+      <stop offset="1" stop-color="#0D1016"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="42%">
+      <stop offset="0" stop-color="#10A37F" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#10A37F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34C39F"/>
+      <stop offset="1" stop-color="#10A37F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- 좌우 윙 -->
+  <rect x="122" y="232" width="78" height="154" rx="20" fill="#0B7A60"/>
+  <rect x="312" y="260" width="78" height="126" rx="20" fill="#0B7A60"/>
+  <!-- 중앙 타워 -->
+  <rect x="192" y="126" width="128" height="260" rx="26" fill="url(#tower)"/>
+  <!-- 중앙 창문 2x3 -->
+  <g fill="#0D1016">
+    <rect x="214" y="166" width="30" height="26" rx="7"/>
+    <rect x="268" y="166" width="30" height="26" rx="7"/>
+    <rect x="214" y="220" width="30" height="26" rx="7"/>
+    <rect x="268" y="220" width="30" height="26" rx="7"/>
+    <rect x="214" y="274" width="30" height="26" rx="7"/>
+    <rect x="268" y="274" width="30" height="26" rx="7"/>
+    <!-- 좌우 윙 창문 -->
+    <rect x="140" y="258" width="42" height="18" rx="7"/>
+    <rect x="140" y="296" width="42" height="18" rx="7"/>
+    <rect x="330" y="286" width="42" height="18" rx="7"/>
+    <rect x="330" y="324" width="42" height="18" rx="7"/>
+    <!-- 입구 -->
+    <rect x="240" y="336" width="32" height="50" rx="10"/>
+  </g>
+  <!-- 바닥 라인 -->
+  <rect x="104" y="386" width="304" height="14" rx="7" fill="#34C39F"/>
+</svg>

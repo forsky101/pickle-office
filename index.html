@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10A37F">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>피클 합동 비서실</title>
 <style>
 :root {
@@ -34,6 +38,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -317,6 +322,7 @@ select, input, textarea, button { font-family: inherit; }
         <option value="진영">나: 진영</option>
         <option value="탱구">피클: 탱구</option>
       </select>
+      <button class="btn" id="installAppBtn" type="button" hidden>앱 설치</button>
       <button class="btn" id="addMemberBtn" type="button">+ 멤버 추가</button>
       <button class="btn btn-primary" id="inviteBtn" type="button">피클 초대 안내</button>
     </div>
@@ -593,6 +599,58 @@ select, input, textarea, button { font-family: inherit; }
     await syncOnce();
     setInterval(syncOnce, 3000);
   })();
+})();
+</script>
+<script>
+/* PWA: 앱 설치 버튼 + 서비스 워커 등록 */
+(function() {
+  const installBtn = document.getElementById("installAppBtn");
+  let deferredInstallPrompt = null;
+
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function refreshInstallBtn() {
+    if (!installBtn) return;
+    installBtn.hidden = !(deferredInstallPrompt && !isStandalone());
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    refreshInstallBtn();
+  });
+
+  if (installBtn) {
+    refreshInstallBtn();
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      const promptEvent = deferredInstallPrompt;
+      promptEvent.prompt();
+      try {
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          installBtn.hidden = true;
+        }
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      refreshInstallBtn();
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    refreshInstallBtn();
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.warn("서비스 워커 등록 실패", err);
+      });
+    });
+  }
 })();
 </script>
 </body>
