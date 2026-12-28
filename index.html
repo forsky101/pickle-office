@@ -796,6 +796,8 @@ header {
   .mobile-progress[data-state="done"] .mp-bar i { background: linear-gradient(90deg, var(--green), var(--accent)); }
 
   .layout { display: block; }
+  /* 모바일에서는 상단 컴팩트 진행률 바가 진행률 보드 역할을 하므로 상세 진행률 카드는 숨긴다 */
+  .progress-card { display: none; }
   body[data-tab="office"] .chat-card,
   body[data-tab="office"] .task-card { display: none; }
   body[data-tab="chat"] .left-col,
@@ -833,8 +835,8 @@ header {
   .tab-btn.active .tab-count { background: rgba(128, 128, 128, 0.25); color: inherit; }
 
   .chat-card {
-    height: calc(100vh - 215px);
-    height: calc(100dvh - 215px);
+    height: calc(100vh - 245px);
+    height: calc(100dvh - 245px);
     min-height: 380px;
   }
   .floor { padding: 10px; border-radius: 14px; background-size: 16px 16px; gap: 10px; }
