@@ -4,296 +4,754 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10A37F">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>피클 합동 비서실</title>
 <style>
 :root {
-  --bg: #F5F6F8;
-  --card: #FFFFFF;
-  --fill: #F0F2F5;
-  --text: #111317;
-  --quiet: #666C75;
-  --faint: #989FA8;
-  --key: #111317;
-  --on-key: #FFFFFF;
-  --accent: #10A37F;
-  --amber: #D97706;
+  --bg: #F4EFE6;
+  --glow: rgba(255, 236, 200, 0.9);
+  --card: #FFFDF9;
+  --fill: #F3EDE3;
+  --floor: #FBF7EF;
+  --grid: rgba(139, 111, 74, 0.08);
+  --text: #26211C;
+  --quiet: #7B7064;
+  --faint: #A2968A;
+  --key: #26211C;
+  --on-key: #FFFDF9;
+  --border: rgba(80, 60, 35, 0.12);
+  --wood: #D9B688;
+  --wood-deep: #B88A55;
+  --wood-ink: #8A6A47;
+  --scene-a: #F6EEDF;
+  --scene-b: #EFE4D1;
+  --rep-tint: #FBF3E4;
+  --keyboard: #4A443C;
+  --mug: #EFE7DA;
+  --accent: #0E9F7A;
+  --mint: #14B8A6;
   --blue: #2563EB;
+  --amber: #D97706;
   --red: #DC2626;
-  --border: rgba(0,0,0,0.06);
+  --green: #16A34A;
+  --violet: #7C3AED;
+  --accent-soft: #E3F5EF;
+  --green-soft: #E7F6EC;
+  --blue-soft: #E8F0FE;
+  --amber-soft: #FEF1DF;
+  --red-soft: #FCE8E8;
+  --violet-soft: #F1EBFD;
+  --shadow-card: 0 12px 30px -24px rgba(80, 55, 20, 0.45);
+  --shadow-desk: 0 10px 22px -20px rgba(70, 45, 15, 0.55);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0F1115;
-    --card: #181B21;
-    --fill: #22262E;
-    --text: #F3F4F6;
-    --quiet: #A5ACB8;
-    --faint: #6D7480;
-    --key: #F3F4F6;
-    --on-key: #111317;
-    --border: rgba(255,255,255,0.08);
+  :root:not([data-theme="light"]) {
+    --bg: #12100D;
+    --glow: rgba(60, 45, 25, 0.55);
+    --card: #1E1B16;
+    --fill: #2A251E;
+    --floor: #181511;
+    --grid: rgba(255, 255, 255, 0.045);
+    --text: #F5EFE4;
+    --quiet: #B3A695;
+    --faint: #7E7364;
+    --key: #F5EFE4;
+    --on-key: #1A1713;
+    --border: rgba(255, 255, 255, 0.09);
+    --wood: #5A4530;
+    --wood-deep: #8A6A47;
+    --wood-ink: #D9B688;
+    --scene-a: #26221B;
+    --scene-b: #1D1A15;
+    --rep-tint: #241F18;
+    --keyboard: #3A352E;
+    --mug: #4A4338;
+    --accent: #2DD4A7;
+    --mint: #2DD4BF;
+    --blue: #60A5FA;
+    --amber: #F59E0B;
+    --red: #F87171;
+    --green: #4ADE80;
+    --violet: #A78BFA;
+    --accent-soft: rgba(45, 212, 167, 0.14);
+    --green-soft: rgba(74, 222, 128, 0.15);
+    --blue-soft: rgba(96, 165, 250, 0.16);
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red-soft: rgba(248, 113, 113, 0.16);
+    --violet-soft: rgba(167, 139, 250, 0.16);
+    --shadow-card: 0 14px 30px -22px rgba(0, 0, 0, 0.7);
+    --shadow-desk: 0 10px 22px -18px rgba(0, 0, 0, 0.75);
   }
 }
+:root[data-theme="dark"] {
+  --bg: #12100D;
+  --glow: rgba(60, 45, 25, 0.55);
+  --card: #1E1B16;
+  --fill: #2A251E;
+  --floor: #181511;
+  --grid: rgba(255, 255, 255, 0.045);
+  --text: #F5EFE4;
+  --quiet: #B3A695;
+  --faint: #7E7364;
+  --key: #F5EFE4;
+  --on-key: #1A1713;
+  --border: rgba(255, 255, 255, 0.09);
+  --wood: #5A4530;
+  --wood-deep: #8A6A47;
+  --wood-ink: #D9B688;
+  --scene-a: #26221B;
+  --scene-b: #1D1A15;
+  --rep-tint: #241F18;
+  --keyboard: #3A352E;
+  --mug: #4A4338;
+  --accent: #2DD4A7;
+  --mint: #2DD4BF;
+  --blue: #60A5FA;
+  --amber: #F59E0B;
+  --red: #F87171;
+  --green: #4ADE80;
+  --violet: #A78BFA;
+  --accent-soft: rgba(45, 212, 167, 0.14);
+  --green-soft: rgba(74, 222, 128, 0.15);
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --red-soft: rgba(248, 113, 113, 0.16);
+  --violet-soft: rgba(167, 139, 250, 0.16);
+  --shadow-card: 0 14px 30px -22px rgba(0, 0, 0, 0.7);
+  --shadow-desk: 0 10px 22px -18px rgba(0, 0, 0, 0.75);
+}
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(900px 480px at 12% -8%, var(--glow), transparent 70%);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   line-height: 1.5;
   word-break: keep-all;
 }
+select, input, textarea, button { font-family: inherit; }
+
 .app {
-  max-width: 1120px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 14px 16px 26px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-height: 100vh;
 }
+
+/* Header */
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--key);
-  color: var(--on-key);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 18px;
+  width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(160deg, #4A3826, #8A6A47);
+  color: #FFF9EE;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; font-weight: 800; flex-shrink: 0;
+  box-shadow: 0 8px 16px -10px rgba(60, 40, 15, 0.6);
 }
-.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .brand-sub { font-size: 12px; color: var(--quiet); display: flex; align-items: center; gap: 6px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
-.head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-select, input, textarea, button { font-family: inherit; }
+.head-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .pill-select, .btn {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--text);
-  height: 38px;
+  height: 36px;
   padding: 0 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
 }
-.btn-primary {
-  background: var(--key);
-  color: var(--on-key);
-  border-color: transparent;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  flex: 1;
-}
-@media (min-width: 840px) {
-  .grid { grid-template-columns: 360px 1fr; align-items: start; }
-}
-.col { display: flex; flex-direction: column; gap: 14px; }
+.pill-select { max-width: 150px; }
+.btn:hover { border-color: var(--faint); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--key); color: var(--on-key); border-color: transparent; }
+.btn-primary:hover { opacity: 0.92; border-color: transparent; }
+
+/* Mobile compact progress bar (hidden on desktop) */
+.mobile-progress { display: none; }
+
+/* Cards */
 .card {
   background: var(--card);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 16px;
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
 }
 .card-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-.card-title h2 { margin: 0; font-size: 15px; font-weight: 700; }
-.count { font-size: 12px; color: var(--quiet); font-weight: 600; }
-
-/* Members */
-.member-list { display: flex; flex-direction: column; gap: 8px; }
-.member-item {
-  background: var(--fill);
-  border-radius: 12px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.member-info { display: flex; flex-direction: column; min-width: 0; }
-.member-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-.member-role { font-size: 12px; color: var(--quiet); }
-.status-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--accent);
-  white-space: nowrap;
-}
-.status-pill.busy { color: var(--amber); }
-.mention-btn {
-  border: none;
-  background: transparent;
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 4px 6px;
-}
-
-/* Tasks */
-.task-form { display: flex; gap: 6px; margin-bottom: 10px; }
-.task-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: var(--fill);
-  color: var(--text);
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  outline: none;
-}
-.task-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
-.task-item {
-  background: var(--fill);
-  border-radius: 12px;
-  padding: 10px 12px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
 }
-.task-text { font-size: 13px; font-weight: 500; flex: 1; }
-.task-text.done { text-decoration: line-through; color: var(--quiet); }
-.task-meta { font-size: 11px; color: var(--quiet); margin-top: 2px; }
-.task-badge {
-  border: none;
-  background: var(--card);
+.card-title h2 { margin: 2px 0 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+.count { font-size: 11.5px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.left-col, .right-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* Progress board */
+.progress-body { display: flex; flex-direction: column; gap: 10px; }
+.progress-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.progress-head h2 { margin: 2px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.live-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  white-space: nowrap; flex-shrink: 0;
+}
+.live-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); display: inline-block; }
+.live-chip[data-state="working"] { background: var(--blue-soft); color: var(--blue); }
+.live-chip[data-state="working"] i { background: var(--blue); animation: ledPulse 1.3s ease-out infinite; }
+.live-chip[data-state="waiting"] { background: var(--amber-soft); color: var(--amber); }
+.live-chip[data-state="waiting"] i { background: var(--amber); animation: ledBlinkAmber 1.1s ease-in-out infinite; }
+.live-chip[data-state="done"] { background: var(--green-soft); color: var(--green); }
+.live-chip[data-state="done"] i { background: var(--green); }
+
+.req-line {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.req-who { font-weight: 800; white-space: nowrap; }
+.req-time { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.req-sum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+
+.progress-main { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.progress-pct {
+  font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.progress-count { font-size: 13px; font-weight: 700; color: var(--quiet); }
+.progress-bar {
+  height: 10px; border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  display: block; height: 100%; width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--mint));
+  transition: width 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+.progress-card[data-state="waiting"] .progress-fill { background: linear-gradient(90deg, var(--amber), var(--wood)); }
+.progress-card[data-state="working"] .progress-fill { background: linear-gradient(90deg, var(--blue), var(--mint)); }
+.progress-card[data-state="working"] .progress-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.3s linear infinite;
+}
+.progress-card[data-state="done"] .progress-fill { background: linear-gradient(90deg, var(--green), var(--accent)); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 9px 4px 5px;
+  border-radius: 999px;
+  background: var(--fill);
+  border: 1px solid transparent;
+  font-size: 11.5px; font-weight: 700;
   color: var(--text);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 8px;
-  cursor: pointer;
+  max-width: 100%;
+}
+.chip-ava {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--card);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 1; flex-shrink: 0;
+}
+.chip-state { font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip.is-done { background: var(--green-soft); }
+.chip.is-done .chip-state { color: var(--green); }
+.chip.is-working { background: var(--blue-soft); }
+.chip.is-working .chip-state { color: var(--blue); }
+.chip.is-calling { background: var(--amber-soft); }
+.chip.is-calling .chip-state { color: var(--amber); }
+.chip.is-error { background: var(--red-soft); }
+.chip.is-error .chip-state { color: var(--red); }
+.chip.is-manual { background: var(--violet-soft); }
+.chip.is-manual .chip-state { color: var(--violet); }
+
+.progress-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.foot-item { font-variant-numeric: tabular-nums; }
+.foot-item.done { color: var(--green); }
+.bird-ref {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 700; color: var(--quiet);
+  background: var(--fill);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.bird-ref.done { color: var(--green); }
+
+/* Office floor */
+.floor-card { display: flex; flex-direction: column; gap: 12px; }
+.floor-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.floor-head h2 { margin: 2px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.floor-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.legend { display: flex; gap: 8px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+.legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.lg-idle { background: var(--faint); }
+.lg-calling { background: var(--amber); }
+.lg-working { background: var(--blue); }
+.lg-done { background: var(--green); }
+.lg-error { background: var(--red); }
+
+.floor {
+  position: relative;
+  border-radius: 18px;
+  padding: 14px;
+  background-color: var(--floor);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+.zone { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.zone-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+  color: var(--wood-ink);
+}
+.zone-label::after {
+  content: ""; flex: 1; height: 1px; min-width: 12px;
+  background: repeating-linear-gradient(90deg, var(--border) 0 4px, transparent 4px 8px);
+}
+.zone-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--wood-ink);
   white-space: nowrap;
+}
+.zone-note { font-size: 10px; font-weight: 600; letter-spacing: 0; color: var(--faint); white-space: nowrap; }
+
+/* Representative seat */
+#repDesk { display: flex; justify-content: center; }
+.rep-desk {
+  position: relative;
+  width: 100%; max-width: 560px;
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, var(--card), var(--rep-tint));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  box-shadow: 0 14px 26px -22px rgba(90, 60, 20, 0.55);
+  overflow: hidden;
+}
+.rep-desk::after {
+  content: ""; position: absolute; left: 16px; right: 16px; bottom: 0;
+  height: 4px; border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, var(--wood), var(--wood-deep));
+  opacity: 0.9;
+}
+.rep-ava {
+  width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(160deg, #F3E3C8, #E3C79E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(120, 85, 40, 0.18);
+}
+:root[data-theme="dark"] .rep-ava { background: linear-gradient(160deg, #3E3223, #2B2318); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rep-ava { background: linear-gradient(160deg, #3E3223, #2B2318); }
+}
+.rep-info { flex: 1; min-width: 0; }
+.rep-name { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.role-badge {
+  font-size: 10.5px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.rep-req {
+  margin-top: 2px;
+  font-size: 12px; font-weight: 600; color: var(--quiet);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rep-online {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 9px; border-radius: 999px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.rep-online i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* AI desks */
+.desk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 10px;
+}
+.desk {
+  position: relative;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-desk);
+  min-width: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.desk-scene {
+  position: relative;
+  height: 80px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--scene-a), var(--scene-b));
+  overflow: hidden;
+}
+.monitor {
+  position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  width: 64px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.monitor-screen {
+  position: relative;
+  width: 62px; height: 36px;
+  border-radius: 7px 7px 5px 5px;
+  background: linear-gradient(160deg, #34312D, #1B1A18);
+  border: 2px solid #45413B;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.desk-avatar { font-size: 18px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+.monitor-stand { width: 12px; height: 5px; background: #6E665C; }
+.monitor-base { width: 26px; height: 3px; border-radius: 2px; background: #857B6E; }
+.desk-surface {
+  position: absolute; left: 10px; right: 10px; bottom: 8px; height: 13px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, var(--wood), var(--wood-deep));
+  box-shadow: 0 4px 8px -3px rgba(70, 45, 15, 0.45);
+}
+.desk-surface::before {
+  content: ""; position: absolute; left: 50%; top: -4px; transform: translateX(-50%);
+  width: 40px; height: 5px; border-radius: 2px;
+  background: var(--keyboard);
+  opacity: 0.85;
+}
+.desk-surface::after {
+  content: ""; position: absolute; right: 10px; top: -6px;
+  width: 9px; height: 8px;
+  border-radius: 2px 2px 3px 3px;
+  background: var(--mug);
+  border: 1px solid var(--border);
+}
+.led {
+  position: absolute; top: 8px; right: 8px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #A39A8D;
+  box-shadow: 0 0 0 2px var(--card);
+}
+.corner-ico {
+  position: absolute; left: 8px; top: 8px;
+  min-width: 18px; height: 18px; padding: 0 3px;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; line-height: 1;
+}
+.state-ico { background: var(--green); color: #FFFFFF; font-size: 11px; }
+.desk.is-error .state-ico { background: var(--red); }
+.bird-ico {
+  background: var(--violet-soft);
+  font-size: 10px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.desk.is-manual .bird-ico { animation: birdRing 1.4s ease-in-out infinite; }
+
+.desk-work-bar {
+  display: none;
+  height: 3px; border-radius: 999px;
+  background: var(--blue-soft);
+  overflow: hidden;
+}
+.desk.is-working .desk-work-bar { display: block; }
+.desk-work-bar i {
+  display: block; width: 45%; height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--mint));
+  animation: slideBar 1.25s ease-in-out infinite;
+}
+
+.desk-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.desk-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.state-badge {
+  font-size: 9.5px; font-weight: 800;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--fill); color: var(--quiet);
+  white-space: nowrap; flex-shrink: 0;
+}
+.desk-role {
+  align-self: flex-start; max-width: 100%;
+  font-size: 10px; font-weight: 700; color: var(--quiet);
+  background: var(--fill);
+  border: 1px solid var(--border);
+  padding: 1px 7px; border-radius: 999px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.desk-status {
+  font-size: 11.5px; font-weight: 700; color: var(--quiet);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-height: 17px;
+}
+.call-btn {
+  margin-top: 2px;
+  height: 28px; border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--fill); color: var(--text);
+  font-size: 11.5px; font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.call-btn:hover { background: var(--key); color: var(--on-key); border-color: transparent; }
+.call-btn:active { transform: scale(0.98); }
+
+/* Desk states */
+.desk.is-calling { border-color: rgba(217, 119, 6, 0.55); animation: callRing 1.5s ease-in-out infinite; }
+.desk.is-calling .led { background: var(--amber); animation: ledBlinkAmber 1.05s ease-in-out infinite; }
+.desk.is-calling .state-badge { background: var(--amber-soft); color: var(--amber); }
+.desk.is-calling .desk-status { color: var(--amber); }
+.desk.is-calling .monitor-screen { border-color: rgba(217, 119, 6, 0.65); }
+
+.desk.is-working { border-color: var(--blue); animation: workPulse 1.8s ease-in-out infinite; }
+.desk.is-working .led { background: var(--blue); animation: ledPulse 1.3s ease-out infinite; }
+.desk.is-working .state-badge { background: var(--blue-soft); color: var(--blue); }
+.desk.is-working .desk-status { color: var(--blue); }
+.desk.is-working .monitor-screen { border-color: var(--blue); box-shadow: 0 0 12px rgba(59, 130, 246, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.45); }
+
+.desk.is-done { border-color: rgba(22, 163, 74, 0.45); }
+.desk.is-done .led { background: var(--green); }
+.desk.is-done .state-badge { background: var(--green-soft); color: var(--green); }
+.desk.is-done .desk-status { color: var(--green); }
+.desk.is-done .monitor-screen { border-color: rgba(22, 163, 74, 0.55); }
+
+.desk.is-error { border-color: rgba(220, 38, 38, 0.55); }
+.desk.is-error .led { background: var(--red); animation: ledBlinkRed 0.9s ease-in-out infinite; }
+.desk.is-error .state-badge { background: var(--red-soft); color: var(--red); }
+.desk.is-error .desk-status { color: var(--red); }
+.desk.is-error .monitor-screen { border-color: rgba(220, 38, 38, 0.65); }
+
+.desk.is-manual { border-color: rgba(124, 58, 237, 0.45); }
+.desk.is-manual .led { background: var(--violet); }
+.desk.is-manual .state-badge { background: var(--violet-soft); color: var(--violet); }
+.desk.is-manual .desk-status { color: var(--violet); }
+.desk.is-manual .monitor-screen { border-color: rgba(124, 58, 237, 0.55); }
+
+@keyframes callRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.32), var(--shadow-desk); }
+  50% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.08), var(--shadow-desk); }
+}
+@keyframes workPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28), var(--shadow-desk); }
+  50% { box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.12), 0 0 18px rgba(20, 184, 166, 0.25); }
+}
+@keyframes ledBlinkAmber {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); }
+  50% { opacity: 0.45; box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+}
+@keyframes ledBlinkRed {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes ledPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+  100% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+}
+@keyframes slideBar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes birdRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.08); }
 }
 
 /* Chat */
 .chat-card {
-  display: flex;
-  flex-direction: column;
-  height: 70vh;
-  min-height: 460px;
+  display: flex; flex-direction: column;
+  height: clamp(400px, calc(100vh - 350px), 600px);
+  min-height: 400px;
 }
 .chat-messages {
   flex: 1;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: flex; flex-direction: column; gap: 9px;
   padding-right: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .msg {
   background: var(--fill);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 10px 13px;
-  max-width: 88%;
+  padding: 8px 12px;
+  max-width: 90%;
   align-self: flex-start;
 }
 .msg.mine {
   background: var(--key);
   color: var(--on-key);
+  border-color: transparent;
   align-self: flex-end;
 }
 .msg-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  opacity: 0.75;
-  margin-bottom: 3px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; opacity: 0.78;
+  margin-bottom: 2px;
 }
-.msg-sender { font-weight: 700; }
-.msg-body { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
-.mention-tag { font-weight: 700; text-decoration: underline; }
+.msg-ava {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--card); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; line-height: 1; opacity: 0.95;
+}
+.msg-sender { font-weight: 800; }
+.msg-body { font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
+.mention-tag { font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .chat-compose {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: flex; flex-direction: column; gap: 7px;
   border-top: 1px solid var(--border);
-  padding-top: 10px;
+  padding-top: 9px;
 }
 .quick-mentions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .quick-chip {
-  border: none;
+  border: 1px solid var(--border);
   background: var(--fill);
   color: var(--text);
-  height: 28px;
-  padding: 0 10px;
+  height: 28px; padding: 0 10px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  flex-shrink: 0;
 }
-.compose-row { display: flex; gap: 8px; }
+.quick-chip.all { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.compose-row { display: flex; gap: 8px; align-items: flex-end; }
 .compose-input {
-  flex: 1;
-  border: none;
+  flex: 1; min-width: 0;
+  border: 1px solid var(--border);
   background: var(--fill);
   color: var(--text);
-  min-height: 42px;
-  max-height: 110px;
+  min-height: 42px; max-height: 110px;
   padding: 10px 12px;
   border-radius: 12px;
   font-size: 14px;
   resize: none;
   outline: none;
 }
+.compose-input:focus { border-color: var(--accent); }
+.compose-row .btn { height: 42px; padding: 0 15px; }
+
+/* Tasks */
+.task-form { display: flex; gap: 6px; margin-bottom: 10px; }
+.task-input {
+  flex: 1; min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--fill);
+  color: var(--text);
+  height: 38px; padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+}
+.task-input:focus { border-color: var(--accent); }
+.task-form .btn { height: 38px; }
+.task-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+.task-item {
+  background: var(--fill);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+}
+.task-main { min-width: 0; }
+.task-text { font-size: 13px; font-weight: 600; }
+.task-text.done { text-decoration: line-through; color: var(--quiet); }
+.task-meta { font-size: 11px; color: var(--quiet); margin-top: 2px; }
+.task-badge {
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  font-size: 11px; font-weight: 800;
+  padding: 4px 9px; border-radius: 8px;
+  cursor: pointer; white-space: nowrap;
+  flex-shrink: 0;
+}
+.task-badge.doing { background: var(--amber-soft); color: var(--amber); }
+.task-badge.done { background: var(--green-soft); color: var(--green); }
 
 /* Modal */
 .modal-bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.45);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 50;
+  position: fixed; inset: 0;
+  background: rgba(20, 14, 8, 0.5);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px; z-index: 60;
 }
 .modal-bg.open { display: flex; }
 .modal {
   background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
-  max-width: 480px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  max-width: 480px; width: 100%;
+  display: flex; flex-direction: column; gap: 12px;
 }
 .modal h3 { margin: 0; font-size: 17px; }
 .code-box {
@@ -304,21 +762,127 @@ select, input, textarea, button { font-family: inherit; }
   font-size: 12px;
   word-break: break-all;
 }
-.empty { color: var(--quiet); font-size: 13px; text-align: center; padding: 18px 0; }
+.empty { color: var(--quiet); font-size: 13px; text-align: center; padding: 16px 0; }
+
+/* Mobile tab bar (hidden on desktop) */
+.tabbar { display: none; }
+
+@media (max-width: 959px) {
+  .app { padding: 10px 12px calc(84px + env(safe-area-inset-bottom)); gap: 10px; }
+  .brand h1 { font-size: 17px; }
+  .brand-badge { width: 36px; height: 36px; font-size: 17px; border-radius: 11px; }
+  .pill-select, .btn { height: 34px; padding: 0 10px; font-size: 12px; }
+  .head-actions { gap: 5px; }
+  .card { padding: 12px; border-radius: 16px; }
+  .left-col, .right-col { gap: 10px; }
+
+  .mobile-progress {
+    display: block;
+    position: sticky; top: 8px; z-index: 35;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px 9px;
+    box-shadow: 0 10px 24px -18px rgba(60, 40, 10, 0.5);
+    cursor: pointer;
+  }
+  .mp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .mp-req { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mp-pct { font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mp-bar { height: 5px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .mp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--mint)); transition: width 0.5s ease; }
+  .mobile-progress[data-state="waiting"] .mp-bar i { background: linear-gradient(90deg, var(--amber), var(--wood)); }
+  .mobile-progress[data-state="working"] .mp-bar i { background: linear-gradient(90deg, var(--blue), var(--mint)); }
+  .mobile-progress[data-state="done"] .mp-bar i { background: linear-gradient(90deg, var(--green), var(--accent)); }
+
+  .layout { display: block; }
+  body[data-tab="office"] .chat-card,
+  body[data-tab="office"] .task-card { display: none; }
+  body[data-tab="chat"] .left-col,
+  body[data-tab="chat"] .task-card { display: none; }
+  body[data-tab="tasks"] .left-col,
+  body[data-tab="tasks"] .chat-card { display: none; }
+
+  .tabbar {
+    display: flex;
+    position: fixed; left: 12px; right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 45;
+    gap: 4px; padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.4);
+  }
+  .tab-btn {
+    flex: 1; height: 44px;
+    border: none; border-radius: 13px;
+    background: transparent; color: var(--quiet);
+    font-size: 12.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn .tab-count {
+    font-size: 10px; font-weight: 800;
+    background: var(--fill); color: var(--quiet);
+    border-radius: 999px; padding: 1px 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tab-btn.active { background: var(--key); color: var(--on-key); }
+  .tab-btn.active .tab-count { background: rgba(128, 128, 128, 0.25); color: inherit; }
+
+  .chat-card {
+    height: calc(100vh - 215px);
+    height: calc(100dvh - 215px);
+    min-height: 380px;
+  }
+  .floor { padding: 10px; border-radius: 14px; background-size: 16px 16px; gap: 10px; }
+  .floor-head h2, .progress-head h2 { font-size: 15px; }
+  .legend { font-size: 10px; gap: 6px; }
+  .zone-note { display: none; }
+  .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .desk { padding: 8px; border-radius: 14px; gap: 5px; }
+  .desk-scene { height: 62px; border-radius: 9px; }
+  .monitor { top: 5px; width: 54px; }
+  .monitor-screen { width: 52px; height: 30px; border-radius: 6px; }
+  .desk-avatar { font-size: 15px; }
+  .monitor-stand { width: 10px; height: 4px; }
+  .monitor-base { width: 22px; height: 2px; }
+  .desk-surface { left: 8px; right: 8px; bottom: 6px; height: 10px; }
+  .desk-surface::before { width: 32px; height: 4px; top: -3px; }
+  .desk-surface::after { width: 7px; height: 6px; top: -5px; right: 8px; }
+  .led { top: 6px; right: 6px; width: 8px; height: 8px; }
+  .corner-ico { left: 6px; top: 6px; min-width: 16px; height: 16px; font-size: 10px; }
+  .desk-name { font-size: 13px; }
+  .state-badge { font-size: 9px; padding: 1px 6px; }
+  .desk-role { font-size: 9.5px; padding: 1px 6px; }
+  .desk-status { font-size: 10.5px; min-height: 15px; }
+  .call-btn { height: 26px; font-size: 11px; border-radius: 8px; }
+  .rep-desk { padding: 10px 12px 12px; gap: 10px; border-radius: 15px; }
+  .rep-ava { width: 40px; height: 40px; font-size: 21px; border-radius: 12px; }
+  .rep-name { font-size: 14px; }
+  .rep-req { font-size: 11.5px; }
+  .progress-pct { font-size: 27px; }
+  .progress-head { margin-bottom: 8px; }
+  .chip { font-size: 11px; padding: 3px 8px 3px 4px; }
+  .chip-ava { width: 18px; height: 18px; font-size: 11px; }
+  .task-list { max-height: none; }
+}
 </style>
 </head>
-<body>
+<body data-tab="office">
 <div class="app">
   <header>
     <div class="brand">
-      <div class="brand-badge">ㅌ</div>
+      <div class="brand-badge" aria-hidden="true">🏢</div>
       <div>
         <h1>피클 합동 비서실</h1>
         <div class="brand-sub"><span class="live-dot"></span><span id="connStatus">실시간 연결 중</span></div>
       </div>
     </div>
     <div class="head-actions">
-      <select class="pill-select" id="actorSelect" title="내 이름">
+      <select class="pill-select" id="actorSelect" title="내 이름" aria-label="내 이름">
         <option value="진영">나: 진영</option>
         <option value="탱구">피클: 탱구</option>
       </select>
@@ -328,19 +892,108 @@ select, input, textarea, button { font-family: inherit; }
     </div>
   </header>
 
-  <div class="grid">
-    <div class="col">
-      <section class="card">
-        <div class="card-title">
-          <h2>참여 멤버 · 피클</h2>
-          <span class="count" id="memberCount">0명</span>
+  <!-- 모바일 상단 컴팩트 진행률 바 -->
+  <div class="mobile-progress" id="mobileProgress" role="button" tabindex="0" aria-label="응답 진행률 보기" data-state="idle">
+    <div class="mp-row">
+      <span class="mp-req" id="mpReq">요청 확인 중…</span>
+      <strong class="mp-pct" id="mpPct">–</strong>
+    </div>
+    <div class="mp-bar"><i id="mpFill"></i></div>
+  </div>
+
+  <div class="layout">
+    <div class="left-col">
+      <!-- 실시간 호출 응답 진행률 보드 -->
+      <section class="card progress-card" id="progressCard" data-state="idle" aria-live="polite">
+        <div class="progress-head">
+          <div>
+            <div class="eyebrow">실시간 호출 응답</div>
+            <h2>진행률 보드</h2>
+          </div>
+          <span class="live-chip" id="progressLive" data-state="idle"><i></i><span id="progressLiveText">대기</span></span>
         </div>
-        <div class="member-list" id="memberList"></div>
+        <div class="empty" id="progressEmpty">진영님의 요청 메시지를 기다리고 있어요.</div>
+        <div class="progress-body" id="progressBody" hidden>
+          <div class="req-line">
+            <span class="req-who" id="reqWho">진영</span>
+            <span class="req-time" id="reqTime"></span>
+            <span class="req-sum" id="reqSummary"></span>
+          </div>
+          <div class="progress-main">
+            <span class="progress-pct" id="progressPct">0%</span>
+            <span class="progress-count" id="progressCount"></span>
+          </div>
+          <div class="progress-bar"><i class="progress-fill" id="progressFill"></i></div>
+          <div class="chips" id="progressChips"></div>
+          <div class="progress-foot">
+            <span class="foot-item" id="progressElapsed"></span>
+            <span class="foot-item done" id="progressDoneAt" hidden></span>
+          </div>
+          <div class="bird-ref" id="birdRef" hidden></div>
+        </div>
       </section>
 
-      <section class="card">
+      <!-- 사무실 플로어 -->
+      <section class="card floor-card">
+        <div class="floor-head">
+          <div>
+            <div class="eyebrow">OFFICE FLOOR</div>
+            <h2>합동 비서실 사무실</h2>
+          </div>
+          <div class="floor-meta">
+            <span class="count" id="memberCount">0명</span>
+            <div class="legend" aria-hidden="true">
+              <span><i class="lg-idle"></i>대기</span>
+              <span><i class="lg-calling"></i>호출 대기</span>
+              <span><i class="lg-working"></i>작업중</span>
+              <span><i class="lg-done"></i>완료</span>
+              <span><i class="lg-error"></i>오류</span>
+            </div>
+          </div>
+        </div>
+        <div class="floor">
+          <div class="zone zone-rep">
+            <div class="zone-label"><span class="zone-chip">대표실</span></div>
+            <div id="repDesk"></div>
+          </div>
+          <div class="zone zone-ai">
+            <div class="zone-label">
+              <span class="zone-chip">AI 실무 구역</span>
+              <span class="zone-note">@호출 버튼으로 바로 지시</span>
+            </div>
+            <div class="desk-grid" id="deskGrid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="right-col">
+      <!-- 회의실(채팅) -->
+      <section class="card chat-card">
         <div class="card-title">
-          <h2>공동 할 일 보드</h2>
+          <div>
+            <div class="eyebrow">회의실(채팅)</div>
+            <h2>실시간 회의실</h2>
+          </div>
+          <span class="count">@이름으로 지시</span>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-compose">
+          <div class="quick-mentions" id="quickMentions"></div>
+          <div class="compose-row">
+            <textarea class="compose-input" id="chatInput" rows="1" placeholder="메시지나 @이름 지시를 입력하세요..."></textarea>
+            <button class="btn btn-primary" id="sendBtn" type="button">보내기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 업무 보드(할 일) -->
+      <section class="card task-card">
+        <div class="card-title">
+          <div>
+            <div class="eyebrow">업무 보드(할 일)</div>
+            <h2>공동 할 일 보드</h2>
+          </div>
           <span class="count" id="taskCount">0건</span>
         </div>
         <div class="task-form">
@@ -350,22 +1003,14 @@ select, input, textarea, button { font-family: inherit; }
         <div class="task-list" id="taskList"></div>
       </section>
     </div>
-
-    <section class="card chat-card">
-      <div class="card-title">
-        <h2>실시간 회의실</h2>
-        <span class="count">@이름 으로 지시 가능</span>
-      </div>
-      <div class="chat-messages" id="chatMessages"></div>
-      <div class="chat-compose">
-        <div class="quick-mentions" id="quickMentions"></div>
-        <div class="compose-row">
-          <textarea class="compose-input" id="chatInput" rows="1" placeholder="메시지나 @이름 지시를 입력하세요..."></textarea>
-          <button class="btn btn-primary" id="sendBtn" type="button">보내기</button>
-        </div>
-      </div>
-    </section>
   </div>
+
+  <!-- 모바일 탭 -->
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <button class="tab-btn active" type="button" role="tab" data-tab="office" aria-selected="true">🏢 사무실</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="chat" aria-selected="false">💬 회의실</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="tasks" aria-selected="false">📋 할 일 <span class="tab-count" id="tabTaskCount">0</span></button>
+  </nav>
 </div>
 
 <div class="modal-bg" id="inviteModal">
@@ -389,11 +1034,20 @@ select, input, textarea, button { font-family: inherit; }
 <script>
 (function() {
   const DB_BASE = "https://pickle-office-forsky-default-rtdb.firebaseio.com/office";
-  let officeData = { members: {}, tasks: {}, messages: {} };
+  const KST = "Asia/Seoul";
+  const STALE_MS = 10 * 60 * 1000; // 10분 넘은 working/error 상태는 무시
+  const AUTO_KEYS = ["gpt", "gemini", "claude", "taenggu", "muse"];
+  const AUTO_NAMES = ["GPT", "제미나이", "클로드", "탱구", "뮤즈"];
+  const ALL_WORDS = ["전체", "모두", "다같이"];
+  const AVATARS_BY_KEY = { jinyoung: "👑", gpt: "🧠", gemini: "✨", claude: "🧩", taenggu: "🥒", muse: "🪄", bird: "🐦" };
+  const AVATARS_BY_NAME = { "진영": "👑", "GPT": "🧠", "제미나이": "✨", "클로드": "🧩", "탱구": "🥒", "뮤즈": "🪄", "버드": "🐦" };
+
+  let officeData = { members: {}, tasks: {}, messages: {}, status: {} };
+  let lastProg = null;
   const $ = (id) => document.getElementById(id);
 
   function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, s => ({
+    return String(str == null ? "" : str).replace(/[&<>"']/g, s => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
     }[s]));
   }
@@ -405,8 +1059,36 @@ select, input, textarea, button { font-family: inherit; }
     return `${hh}:${mm}`;
   }
 
+  function fmtHM(ts) {
+    if (!ts) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: KST, hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date(ts));
+    } catch (e) {
+      const d = new Date(ts);
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+  }
+
+  function fmtDur(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    if (s < 60) return `${s}초`;
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    if (m < 60) return r ? `${m}분 ${r}초` : `${m}분`;
+    const h = Math.floor(m / 60);
+    return `${h}시간 ${m % 60}분`;
+  }
+
+  function oneLine(text, max) {
+    const t = String(text || "").replace(/\s+/g, " ").trim();
+    if (!t) return "(내용 없음)";
+    return t.length > max ? t.slice(0, max - 1) + "…" : t;
+  }
+
   async function dbGet(path) {
-    const r = await fetch(`${DB_BASE}${path}.json`);
+    const r = await fetch(`${DB_BASE}${path}.json`, { cache: "no-store" });
     return r.ok ? await r.json() : null;
   }
 
@@ -446,86 +1128,468 @@ select, input, textarea, button { font-family: inherit; }
     }
   }
 
-  function render() {
-    const members = Object.entries(officeData.members || {});
-    $("memberCount").textContent = `${members.length}명`;
-    const actorSel = $("actorSelect");
-    const prevActor = actorSel.value;
+  /* ---------- 멤버 도우미 ---------- */
+  function getMemberList() {
+    return Object.entries(officeData.members || {})
+      .filter(([, m]) => m && typeof m === "object")
+      .map(([key, m]) => ({ key, name: m.name || key, role: m.role || "", status: m.status || "" }));
+  }
+  function isUserMember(m) { return m && (m.key === "jinyoung" || m.name === "진영"); }
+  function isBird(m) { return m && (m.key === "bird" || m.name === "버드"); }
+  function isAuto(m) { return AUTO_KEYS.includes(m.key) || AUTO_NAMES.includes(m.name); }
+  function avatarFor(m) {
+    if (!m) return "🤖";
+    return AVATARS_BY_KEY[m.key] || AVATARS_BY_NAME[m.name] || "🤖";
+  }
+  function avatarOfName(name, models) {
+    if (AVATARS_BY_NAME[name]) return AVATARS_BY_NAME[name];
+    const hit = (models || []).find(m => m.name === name || m.key === name);
+    return hit ? avatarFor(hit) : "🙂";
+  }
+  function shortRole(role) {
+    const r = String(role || "").trim();
+    if (!r) return "AI 비서";
+    return r.split(/[(\[（]/)[0].trim() || r;
+  }
 
-    $("memberList").innerHTML = members.length ? members.map(([id, m]) => `
-      <div class="member-item">
-        <div class="member-info">
-          <div class="member-name">${esc(m.name)} <button class="mention-btn" data-mention="${esc(m.name)}" type="button">@호출</button></div>
-          <div class="member-role">${esc(m.role || "피클 비서")}</div>
-        </div>
-        <span class="status-pill ${m.status === "작업중" ? "busy" : ""}">${esc(m.status || "대기중")}</span>
-      </div>
-    `).join("") : `<div class="empty">등록된 멤버가 없습니다.</div>`;
+  /* ---------- /office/status 실시간 상태 (10분 이상 지난 값은 무시) ---------- */
+  function statusOf(key) {
+    const st = (officeData.status || {})[key];
+    if (!st || typeof st !== "object") return null;
+    const at = Number(st.updated_at || 0);
+    if (!at || Date.now() - at > STALE_MS) return null;
+    const state = String(st.state || "").toLowerCase();
+    if (!state || state === "idle") return null;
+    return { state, step: st.step || "", at };
+  }
 
-    $("quickMentions").innerHTML = members.map(([, m]) =>
-      `<button class="quick-chip" data-mention="${esc(m.name)}" type="button">@${esc(m.name)}</button>`
-    ).join("");
+  /* ---------- 진행률 계산 (실제 messages·status 데이터 기반) ---------- */
+  function computeProgress(models, user) {
+    const msgs = Object.entries(officeData.messages || {})
+      .filter(([, m]) => m && typeof m === "object")
+      .map(([id, m]) => ({ id, ...m }))
+      .sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
-    if (members.length) {
-      actorSel.innerHTML = members.map(([, m]) =>
-        `<option value="${esc(m.name)}">${esc(m.name)}</option>`
-      ).join("");
-      if ([...actorSel.options].some(o => o.value === prevActor)) actorSel.value = prevActor;
+    const userMsgs = msgs.filter(m => m.sender === user.name || m.sender === user.key);
+    const req = userMsgs.length ? userMsgs[userMsgs.length - 1] : null;
+    const aiModels = models.filter(m => !isUserMember(m));
+
+    if (!req) {
+      const states = {};
+      aiModels.forEach(m => { states[m.key] = { state: "idle", step: "", at: 0 }; });
+      return { req: null, user, models, aiModels, msgs, targets: [], states, doneCount: 0, total: 0, pct: 0, finishedAt: 0, birdRef: null };
     }
 
-    document.querySelectorAll("[data-mention]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const name = btn.getAttribute("data-mention");
-        const inp = $("chatInput");
-        inp.value = (inp.value ? inp.value + " " : "") + `@${name} `;
-        inp.focus();
-      });
+    const text = String(req.text || "");
+    const tokens = [...text.matchAll(/@([가-힣A-Za-z0-9_]+)/g)].map(x => x[1]);
+    const byLen = [...aiModels].sort((a, b) => b.name.length - a.name.length);
+    const designated = new Map();
+    let allFlag = false;
+    for (const tok of tokens) {
+      if (ALL_WORDS.some(w => tok === w || tok.startsWith(w))) { allFlag = true; continue; }
+      const low = tok.toLowerCase();
+      const hit = byLen.find(m => low === m.name.toLowerCase() || low.startsWith(m.name.toLowerCase()));
+      if (hit) designated.set(hit.key, hit);
+    }
+
+    let targetModels;
+    if (allFlag) {
+      targetModels = aiModels.filter(isAuto);
+      designated.forEach(m => { if (!targetModels.some(t => t.key === m.key)) targetModels.push(m); });
+    } else if (designated.size) {
+      targetModels = [...designated.values()];
+    } else {
+      targetModels = aiModels.filter(isAuto);
+    }
+
+    const reqTs = req.ts || 0;
+    const states = {};
+    for (const m of aiModels) {
+      const reply = msgs.find(x => (x.sender === m.name || x.sender === m.key) && (x.ts || 0) > reqTs);
+      const st = statusOf(m.key);
+      let s = { state: "idle", step: "", at: 0 };
+      if (reply) {
+        s = { state: "done", step: "", at: reply.ts || 0 };
+      } else if (st) {
+        if (st.state === "working") s = { state: "working", step: st.step, at: st.at };
+        else if (st.state === "error") s = { state: "error", step: st.step, at: st.at };
+        else if (st.state === "done" && st.at >= reqTs) s = { state: "done", step: st.step, at: st.at };
+      }
+      states[m.key] = s;
+    }
+
+    const targets = targetModels.map(m => {
+      const s = states[m.key] || { state: "idle", step: "", at: 0 };
+      if (s.state === "done" || s.state === "working" || s.state === "error") {
+        return { key: m.key, name: m.name, role: m.role, state: s.state, step: s.step, at: s.at };
+      }
+      if (isBird(m)) return { key: m.key, name: m.name, role: m.role, state: "manual", step: "", at: 0 };
+      return { key: m.key, name: m.name, role: m.role, state: "calling", step: "", at: 0 };
     });
 
+    const doneCount = targets.filter(t => t.state === "done").length;
+    const total = targets.length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    const doneTimes = targets.filter(t => t.state === "done").map(t => t.at || 0);
+    const finishedAt = (total && doneCount === total) ? Math.max(reqTs, ...doneTimes) : 0;
+
+    // 버드는 수동 호출이라 전체 분모에서 빼고 별도 참고 배지로 표시
+    const birdModel = aiModels.find(isBird) || null;
+    let birdRef = null;
+    if (birdModel && !targets.some(t => t.key === birdModel.key)) {
+      const reply = msgs.find(x => (x.sender === birdModel.name || x.sender === birdModel.key) && (x.ts || 0) > reqTs);
+      birdRef = { name: birdModel.name, done: !!reply, at: reply ? (reply.ts || 0) : 0 };
+    }
+
+    return { req, user, models, aiModels, msgs, targets, states, doneCount, total, pct, finishedAt, birdRef };
+  }
+
+  function stateText(s) {
+    switch (s.state) {
+      case "working": return "작업중" + (s.step ? `: ${s.step}` : "");
+      case "calling": return "호출 대기";
+      case "done": return `응답 완료 (${fmtHM(s.at)})`;
+      case "manual": return "버드 앱 호출 필요";
+      case "error": return "오류" + (s.step ? `: ${s.step}` : "");
+      default: return "대기중";
+    }
+  }
+  function stateBadge(s) {
+    switch (s.state) {
+      case "working": return "작업중";
+      case "calling": return "호출 대기";
+      case "done": return "완료";
+      case "manual": return "수동 호출";
+      case "error": return "오류";
+      default: return "대기중";
+    }
+  }
+  function chipText(s) {
+    switch (s.state) {
+      case "working": return "작업중";
+      case "calling": return "대기";
+      case "done": return `완료 ${fmtHM(s.at)}`;
+      case "manual": return "수동 호출";
+      case "error": return "오류";
+      default: return "대기";
+    }
+  }
+  function stateIcon(s) {
+    if (s.state === "done") return "✓";
+    if (s.state === "error") return "!";
+    return "";
+  }
+
+  /* ---------- 대표석 ---------- */
+  let repSig = "";
+  function updateRep(prog) {
+    const u = prog.user || { key: "jinyoung", name: "진영", role: "대표 (사용자)", status: "온라인" };
+    const req = prog.req;
+    const sig = `${u.key}|${u.name}|${u.role}|${u.status}|${req ? req.id + "|" + (req.text || "") : ""}`;
+    if (sig === repSig) return;
+    repSig = sig;
+    const reqLine = req
+      ? `최근 요청 ${fmtHM(req.ts)} · ${oneLine(req.text, 46)}`
+      : "아직 요청한 메시지가 없습니다";
+    $("repDesk").innerHTML = `
+      <article class="rep-desk">
+        <div class="rep-ava" aria-hidden="true">${esc(avatarFor(u))}</div>
+        <div class="rep-info">
+          <div class="rep-name"><span>${esc(u.name)}</span><span class="role-badge">${esc(shortRole(u.role || "대표 (사용자)"))}</span></div>
+          <div class="rep-req" title="${esc(req ? req.text : "")}">${esc(reqLine)}</div>
+        </div>
+        <span class="rep-online"><i></i>${esc(u.status || "온라인")}</span>
+      </article>`;
+    $("reqWho").textContent = u.name;
+  }
+
+  /* ---------- AI 책상 ---------- */
+  let deskSig = "";
+  const deskEls = new Map();
+  function updateDesks(prog) {
+    const models = prog.models.filter(m => !isUserMember(m));
+    const sig = models.map(m => `${m.key}:${m.name}:${m.role || ""}`).join("|");
+    if (sig !== deskSig) {
+      deskSig = sig;
+      deskEls.clear();
+      const grid = $("deskGrid");
+      grid.innerHTML = "";
+      for (const m of models) {
+        const el = document.createElement("article");
+        el.className = "desk";
+        el.dataset.key = m.key;
+        el.innerHTML = `
+          <div class="desk-scene" aria-hidden="true">
+            <div class="monitor">
+              <div class="monitor-screen"><span class="desk-avatar">${esc(avatarFor(m))}</span></div>
+              <div class="monitor-stand"></div>
+              <div class="monitor-base"></div>
+            </div>
+            <div class="desk-surface"></div>
+            <span class="led"></span>
+            <span class="corner-ico state-ico"></span>
+            ${isBird(m) ? `<span class="corner-ico bird-ico" title="네이버 버드 앱에서 직접 호출">📲</span>` : ""}
+          </div>
+          <div class="desk-work-bar"><i></i></div>
+          <div class="desk-head">
+            <span class="desk-name"></span>
+            <span class="state-badge"></span>
+          </div>
+          <div class="desk-role"></div>
+          <div class="desk-status"></div>
+          <button class="call-btn" type="button" data-mention="">@호출</button>`;
+        el.querySelector(".desk-name").textContent = m.name;
+        const roleEl = el.querySelector(".desk-role");
+        roleEl.textContent = shortRole(m.role);
+        roleEl.title = m.role || "피클 비서";
+        const btn = el.querySelector(".call-btn");
+        btn.setAttribute("data-mention", m.name);
+        btn.setAttribute("aria-label", m.name + " 호출");
+        grid.appendChild(el);
+        deskEls.set(m.key, {
+          el,
+          ico: el.querySelector(".state-ico"),
+          badge: el.querySelector(".state-badge"),
+          status: el.querySelector(".desk-status"),
+          btn
+        });
+      }
+    }
+
+    deskEls.forEach((refs, key) => {
+      const m = models.find(x => x.key === key);
+      if (!m) return;
+      const target = prog.targets.find(t => t.key === key);
+      let s;
+      if (target) {
+        s = target;
+      } else {
+        const st = statusOf(key);
+        if (st && st.state === "working") s = { state: "working", step: st.step, at: st.at };
+        else if (st && st.state === "error") s = { state: "error", step: st.step, at: st.at };
+        else s = { state: "idle", step: "", at: 0 };
+      }
+      const cls = "desk is-" + s.state;
+      if (refs.el.className !== cls) refs.el.className = cls;
+      const txt = stateText(s);
+      if (refs.status.textContent !== txt) refs.status.textContent = txt;
+      refs.status.title = txt;
+      const badge = stateBadge(s);
+      if (refs.badge.textContent !== badge) refs.badge.textContent = badge;
+      const ico = stateIcon(s);
+      if (refs.ico.textContent !== ico) refs.ico.textContent = ico;
+    });
+  }
+
+  /* ---------- 진행률 보드 ---------- */
+  let chipSig = "";
+  const chipEls = new Map();
+
+  function updateProgress(prog) {
+    const card = $("progressCard");
+    const has = !!prog.req;
+    $("progressEmpty").hidden = has;
+    $("progressBody").hidden = !has;
+    const mp = $("mobileProgress");
+
+    if (!has) {
+      card.dataset.state = "idle";
+      $("progressLive").dataset.state = "idle";
+      $("progressLiveText").textContent = "대기";
+      mp.dataset.state = "idle";
+      $("mpReq").textContent = "요청 확인 중…";
+      $("mpPct").textContent = "–";
+      $("mpFill").style.width = "0%";
+      return;
+    }
+
+    const req = prog.req;
+    const pct = prog.pct;
+    const allDone = prog.total > 0 && prog.doneCount === prog.total;
+    const hasWorking = prog.targets.some(t => t.state === "working");
+    const overall = allDone ? "done" : (hasWorking ? "working" : "waiting");
+
+    card.dataset.state = overall;
+    $("progressLive").dataset.state = allDone ? "done" : (hasWorking ? "working" : "waiting");
+    $("progressLiveText").textContent = allDone ? "모두 응답 완료" : (hasWorking ? "응답 수집 중" : "응답 대기 중");
+
+    $("reqTime").textContent = fmtHM(req.ts) + " 요청";
+    const sum = oneLine(req.text, 64);
+    $("reqSummary").textContent = sum;
+    $("reqSummary").title = req.text || "";
+
+    $("progressPct").textContent = pct + "%";
+    let countLabel;
+    if (!prog.total) countLabel = "대상 없음";
+    else if (allDone) countLabel = `${prog.doneCount} / ${prog.total} 완료`;
+    else if (hasWorking) countLabel = `${prog.doneCount} / ${prog.total} 응답중`;
+    else countLabel = `${prog.doneCount} / ${prog.total} 응답 대기`;
+    $("progressCount").textContent = countLabel;
+
+    $("progressFill").style.width = pct + "%";
+    $("progressFill").dataset.complete = allDone ? "1" : "0";
+
+    // 멤버별 미니 상태 칩
+    const sig = `${req.id || req.ts}|${prog.targets.map(t => t.key + ":" + t.name).join(",")}`;
+    if (sig !== chipSig) {
+      chipSig = sig;
+      chipEls.clear();
+      const box = $("progressChips");
+      box.innerHTML = "";
+      prog.targets.forEach(t => {
+        const m = prog.models.find(x => x.key === t.key) || t;
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.dataset.key = t.key;
+        chip.innerHTML = `<span class="chip-ava" aria-hidden="true">${esc(avatarFor(m))}</span><span class="chip-name"></span><span class="chip-state"></span>`;
+        chip.querySelector(".chip-name").textContent = t.name;
+        box.appendChild(chip);
+        chipEls.set(t.key, { chip, stateEl: chip.querySelector(".chip-state") });
+      });
+    }
+    chipEls.forEach((refs, key) => {
+      const t = prog.targets.find(x => x.key === key);
+      if (!t) return;
+      const cls = "chip is-" + t.state;
+      if (refs.chip.className !== cls) refs.chip.className = cls;
+      const ct = chipText(t);
+      if (refs.stateEl.textContent !== ct) refs.stateEl.textContent = ct;
+      refs.chip.title = `${t.name} · ${stateText(t)}`;
+    });
+
+    // 경과 시간 · 완료 시각
+    if (allDone && prog.finishedAt) {
+      $("progressElapsed").textContent = `총 소요 ${fmtDur(prog.finishedAt - (req.ts || 0))}`;
+      $("progressDoneAt").hidden = false;
+      $("progressDoneAt").textContent = `✓ ${fmtHM(prog.finishedAt)} 완료`;
+    } else {
+      $("progressElapsed").textContent = `⏱ 경과 ${fmtDur(Date.now() - (req.ts || 0))}`;
+      $("progressDoneAt").hidden = true;
+    }
+
+    // 버드 별도 참고 배지
+    const birdEl = $("birdRef");
+    if (prog.birdRef) {
+      birdEl.hidden = false;
+      birdEl.className = "bird-ref" + (prog.birdRef.done ? " done" : "");
+      birdEl.textContent = prog.birdRef.done
+        ? `🐦 버드(수동 앱 호출) 응답 ${fmtHM(prog.birdRef.at)} · 진행률 제외`
+        : "🐦 버드(수동 앱 호출) · 버드 앱에서 직접 호출 (진행률 제외)";
+    } else {
+      birdEl.hidden = true;
+    }
+
+    // 모바일 컴팩트 바
+    mp.dataset.state = overall;
+    $("mpReq").textContent = `${fmtHM(req.ts)} 요청 · ${oneLine(req.text, 26)}`;
+    $("mpPct").textContent = `${prog.doneCount}/${prog.total} · ${pct}%`;
+    $("mpFill").style.width = pct + "%";
+  }
+
+  function tickElapsed() {
+    if (!lastProg || !lastProg.req) return;
+    if (lastProg.finishedAt) return;
+    $("progressElapsed").textContent = `⏱ 경과 ${fmtDur(Date.now() - (lastProg.req.ts || 0))}`;
+  }
+
+  /* ---------- 멤버 선택 · 빠른 멘션 ---------- */
+  let actorSig = "";
+  function updateActorSelect(models) {
+    const sig = models.map(m => `${m.key}:${m.name}`).join("|");
+    if (sig === actorSig) return;
+    actorSig = sig;
+    const sel = $("actorSelect");
+    const prev = sel.value;
+    sel.innerHTML = models.map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join("");
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+    else if (models.some(m => m.name === "진영")) sel.value = "진영";
+  }
+
+  let quickSig = "";
+  function updateQuickMentions(models) {
+    const sig = models.map(m => `${m.key}:${m.name}`).join("|");
+    if (sig === quickSig) return;
+    quickSig = sig;
+    $("quickMentions").innerHTML =
+      `<button class="quick-chip all" data-mention="전체" type="button">@전체</button>` +
+      models.filter(m => !isUserMember(m)).map(m =>
+        `<button class="quick-chip" data-mention="${esc(m.name)}" type="button">@${esc(m.name)}</button>`
+      ).join("");
+  }
+
+  /* ---------- 채팅 ---------- */
+  let chatSig = "";
+  function renderChat(msgs, models) {
+    const currentActor = $("actorSelect").value;
+    const last = msgs.length ? msgs[msgs.length - 1] : null;
+    const sig = `${currentActor}|${msgs.length}|${last ? (last.id || "") + ":" + (last.ts || "") : ""}`;
+    if (sig === chatSig) return;
+    chatSig = sig;
+    const chatBox = $("chatMessages");
+    const wasBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 60;
+    chatBox.innerHTML = msgs.length ? msgs.map(m => {
+      const mine = m.sender === currentActor;
+      const body = esc(m.text).replace(/@([가-힣A-Za-z0-9_]+)/g, `<span class="mention-tag">@$1</span>`);
+      const emoji = avatarOfName(m.sender, models);
+      return `
+        <div class="msg ${mine ? "mine" : ""}">
+          <div class="msg-head">${mine ? "" : `<span class="msg-ava" aria-hidden="true">${esc(emoji)}</span>`}<span class="msg-sender">${esc(m.sender)}</span><span>${esc(m.time || fmtHM(m.ts))}</span></div>
+          <div class="msg-body">${body}</div>
+        </div>`;
+    }).join("") : `<div class="empty">첫 회의를 시작해 보세요.</div>`;
+    if (wasBottom || chatBox.dataset.init !== "1") {
+      chatBox.dataset.init = "1";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  }
+
+  /* ---------- 할 일 ---------- */
+  let taskSig = "";
+  function renderTasks() {
     const tasks = Object.entries(officeData.tasks || {}).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+    const sig = JSON.stringify(tasks);
+    if (sig === taskSig) return;
+    taskSig = sig;
     $("taskCount").textContent = `${tasks.length}건`;
+    const tabCount = $("tabTaskCount");
+    if (tabCount) tabCount.textContent = String(tasks.filter(([, t]) => t.status !== "완료").length);
     $("taskList").innerHTML = tasks.length ? tasks.map(([id, t]) => `
       <div class="task-item">
-        <div>
+        <div class="task-main">
           <div class="task-text ${t.status === "완료" ? "done" : ""}">${esc(t.text)}</div>
           <div class="task-meta">${esc(t.owner || "전체")} · ${esc(t.time || "")}</div>
         </div>
-        <button class="task-badge" data-task-toggle="${id}" data-status="${esc(t.status || "요청")}" type="button">${esc(t.status || "요청")}</button>
+        <button class="task-badge ${t.status === "완료" ? "done" : (t.status === "진행중" ? "doing" : "")}" data-task-toggle="${esc(id)}" data-status="${esc(t.status || "요청")}" type="button">${esc(t.status || "요청")}</button>
       </div>
     `).join("") : `<div class="empty">등록된 할 일이 없습니다.</div>`;
+  }
 
-    document.querySelectorAll("[data-task-toggle]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const id = btn.getAttribute("data-task-toggle");
-        const cur = btn.getAttribute("data-status");
-        const next = cur === "요청" ? "진행중" : (cur === "진행중" ? "완료" : "요청");
-        await dbPatch(`/tasks/${id}`, { status: next });
-        await syncOnce();
-      });
-    });
+  /* ---------- 전체 렌더 ---------- */
+  function render() {
+    const models = getMemberList();
+    const user = models.find(isUserMember) || { key: "jinyoung", name: "진영", role: "대표 (사용자)", status: "온라인" };
+    const prog = computeProgress(models, user);
+    lastProg = prog;
 
-    const msgs = Object.entries(officeData.messages || {}).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
-    const currentActor = $("actorSelect").value;
-    const chatBox = $("chatMessages");
-    const wasBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 60;
-    chatBox.innerHTML = msgs.length ? msgs.map(([, m]) => {
-      const mine = m.sender === currentActor;
-      const body = esc(m.text).replace(/@([^\s]+)/g, `<span class="mention-tag">@$1</span>`);
-      return `
-        <div class="msg ${mine ? "mine" : ""}">
-          <div class="msg-head"><span class="msg-sender">${esc(m.sender)}</span><span>${esc(m.time || "")}</span></div>
-          <div class="msg-body">${body}</div>
-        </div>
-      `;
-    }).join("") : `<div class="empty">첫 회의를 시작해 보세요.</div>`;
-    if (wasBottom) chatBox.scrollTop = chatBox.scrollHeight;
+    $("memberCount").textContent = `${models.length}명`;
+    updateActorSelect(models);
+    updateQuickMentions(models);
+    updateRep(prog);
+    updateDesks(prog);
+    updateProgress(prog);
+    renderChat(prog.msgs, models);
+    renderTasks();
   }
 
   async function syncOnce() {
     try {
-      const data = await dbGet("");
+      const [data, status] = await Promise.all([
+        dbGet(""),
+        dbGet("/status").catch(() => null)
+      ]);
       if (data) {
         officeData = data;
+        officeData.status = (status && typeof status === "object") ? status : (data.status || {});
         $("connStatus").textContent = "실시간 연결됨";
         render();
       }
@@ -533,6 +1597,57 @@ select, input, textarea, button { font-family: inherit; }
       $("connStatus").textContent = "연결 재시도 중";
     }
   }
+
+  /* ---------- 동작 ---------- */
+  let taskBusy = false;
+  async function toggleTask(btn) {
+    if (taskBusy) return;
+    taskBusy = true;
+    try {
+      const id = btn.getAttribute("data-task-toggle");
+      const cur = btn.getAttribute("data-status");
+      const next = cur === "요청" ? "진행중" : (cur === "진행중" ? "완료" : "요청");
+      await dbPatch(`/tasks/${id}`, { status: next });
+      await syncOnce();
+    } finally {
+      taskBusy = false;
+    }
+  }
+
+  function insertMention(name) {
+    const inp = $("chatInput");
+    inp.value = (inp.value ? inp.value + " " : "") + `@${name} `;
+    if (window.matchMedia("(max-width: 959px)").matches) setTab("chat");
+    inp.focus();
+  }
+
+  function setTab(tab) {
+    document.body.dataset.tab = tab;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const on = btn.dataset.tab === tab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (tab === "chat") {
+      const box = $("chatMessages");
+      requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const mentionBtn = e.target.closest("[data-mention]");
+    if (mentionBtn) { insertMention(mentionBtn.getAttribute("data-mention")); return; }
+    const taskBtn = e.target.closest("[data-task-toggle]");
+    if (taskBtn) { toggleTask(taskBtn); return; }
+    const tabBtn = e.target.closest(".tab-btn");
+    if (tabBtn) { setTab(tabBtn.dataset.tab); return; }
+  });
+
+  const mobileProgress = $("mobileProgress");
+  mobileProgress.addEventListener("click", () => setTab("office"));
+  mobileProgress.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTab("office"); }
+  });
 
   async function sendMessage() {
     const inp = $("chatInput");
@@ -566,14 +1681,14 @@ select, input, textarea, button { font-family: inherit; }
 
   $("sendBtn").addEventListener("click", sendMessage);
   $("chatInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
       sendMessage();
     }
   });
   $("addTaskBtn").addEventListener("click", addTask);
   $("taskInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") addTask();
+    if (e.key === "Enter" && !e.isComposing) addTask();
   });
 
   $("addMemberBtn").addEventListener("click", async () => {
@@ -598,6 +1713,7 @@ select, input, textarea, button { font-family: inherit; }
     await ensureInitialData();
     await syncOnce();
     setInterval(syncOnce, 3000);
+    setInterval(tickElapsed, 1000);
   })();
 })();
 </script>

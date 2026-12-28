@@ -3,7 +3,7 @@
  * - HTML·정적 파일 모두 네트워크 우선(network-first)으로 받아 최신 내용이 바로 뜨게 하고,
  *   오프라인일 때만 캐시로 폴백한다.
  */
-const CACHE_NAME = 'pickle-office-shell-v1';
+const CACHE_NAME = 'pickle-office-shell-v2';
 const SCOPE_URL = self.registration.scope;
 const SHELL_URLS = [
   './',
