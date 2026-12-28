@@ -3,14 +3,21 @@
  * - HTML·정적 파일 모두 네트워크 우선(network-first)으로 받아 최신 내용이 바로 뜨게 하고,
  *   오프라인일 때만 캐시로 폴백한다.
  */
-const CACHE_NAME = 'pickle-office-shell-v2';
+const CACHE_NAME = 'pickle-office-shell-v3';
 const SCOPE_URL = self.registration.scope;
 const SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './avatars/jinyoung.png',
+  './avatars/gpt.png',
+  './avatars/gemini.png',
+  './avatars/claude.png',
+  './avatars/taenggu.png',
+  './avatars/muse.png',
+  './avatars/bird.png'
 ].map((p) => new URL(p, SCOPE_URL).href);
 
 self.addEventListener('install', (event) => {
