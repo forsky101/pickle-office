@@ -1041,6 +1041,8 @@ header {
   const ALL_WORDS = ["전체", "모두", "다같이"];
   const AVATARS_BY_KEY = { jinyoung: "👑", gpt: "🧠", gemini: "✨", claude: "🧩", taenggu: "🥒", muse: "🪄", bird: "🐦" };
   const AVATARS_BY_NAME = { "진영": "👑", "GPT": "🧠", "제미나이": "✨", "클로드": "🧩", "탱구": "🥒", "뮤즈": "🪄", "버드": "🐦" };
+  const DESK_ORDER = ["gpt", "gemini", "claude", "taenggu", "muse", "bird"];
+  const DESK_ORDER_NAMES = ["GPT", "제미나이", "클로드", "탱구", "뮤즈", "버드"];
 
   let officeData = { members: {}, tasks: {}, messages: {}, status: {} };
   let lastProg = null;
@@ -1151,6 +1153,18 @@ header {
     if (!r) return "AI 비서";
     return r.split(/[(\[（]/)[0].trim() || r;
   }
+  // 책상 배치 순서: GPT · 제미나이 · 클로드 · 탱구 · 뮤즈 · 버드, 신규 멤버는 뒤에 추가
+  function sortForDesk(models) {
+    return models
+      .map((m, i) => ({ m, i, rank: (() => {
+        const k = DESK_ORDER.indexOf(m.key);
+        if (k >= 0) return k;
+        const n = DESK_ORDER_NAMES.indexOf(m.name);
+        return n >= 0 ? n : 100;
+      })() }))
+      .sort((a, b) => (a.rank - b.rank) || (a.i - b.i))
+      .map(x => x.m);
+  }
 
   /* ---------- /office/status 실시간 상태 (10분 이상 지난 값은 무시) ---------- */
   function statusOf(key) {
@@ -1218,7 +1232,7 @@ header {
       states[m.key] = s;
     }
 
-    const targets = targetModels.map(m => {
+    const targets = sortForDesk(targetModels).map(m => {
       const s = states[m.key] || { state: "idle", step: "", at: 0 };
       if (s.state === "done" || s.state === "working" || s.state === "error") {
         return { key: m.key, name: m.name, role: m.role, state: s.state, step: s.step, at: s.at };
@@ -1307,7 +1321,7 @@ header {
   let deskSig = "";
   const deskEls = new Map();
   function updateDesks(prog) {
-    const models = prog.models.filter(m => !isUserMember(m));
+    const models = sortForDesk(prog.models.filter(m => !isUserMember(m)));
     const sig = models.map(m => `${m.key}:${m.name}:${m.role || ""}`).join("|");
     if (sig !== deskSig) {
       deskSig = sig;
@@ -1512,7 +1526,7 @@ header {
     quickSig = sig;
     $("quickMentions").innerHTML =
       `<button class="quick-chip all" data-mention="전체" type="button">@전체</button>` +
-      models.filter(m => !isUserMember(m)).map(m =>
+      sortForDesk(models.filter(m => !isUserMember(m))).map(m =>
         `<button class="quick-chip" data-mention="${esc(m.name)}" type="button">@${esc(m.name)}</button>`
       ).join("");
   }
